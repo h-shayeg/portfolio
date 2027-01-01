@@ -2,7 +2,7 @@
 
 **[نسخهٔ فارسی](README.fa.md)** · [GitHub](https://github.com/h-shayeg) · [hadishayeg7275@gmail.com](mailto:hadishayeg7275@gmail.com)
 
-I build web platforms, Telegram apps and desktop tools with **Python** and **TypeScript**. Much of my work is for chemistry labs (spectrum analysis, lab notebooks, chemical inventory), and other projects serve shops and companies. Their interfaces are in Persian with full right-to-left support, and several are bilingual.
+I build web platforms, Telegram apps and desktop software with **Python** and **TypeScript**. Much of my work is for chemistry (spectrum analysis, lab notebooks, chemical stores, catalysis data), and other projects serve shops and companies. The apps have Persian interfaces with full right-to-left support, and several are bilingual.
 
 ## Projects at a glance
 
@@ -12,9 +12,12 @@ I build web platforms, Telegram apps and desktop tools with **Python** and **Typ
 | [ChemLab ELN](#chemlab-eln) | Electronic lab notebook inside Telegram | React, FastAPI, PostgreSQL, Redis, aiogram | [Open source](https://github.com/h-shayeg/chemlab) |
 | [Bazarche](#bazarche-telegram-shop) | Complete shop inside a Telegram bot | Python, aiogram 3, PostgreSQL | [Open source](https://github.com/h-shayeg/telegram-shop-bot) |
 | [TicketHub API](#tickethub-api) | Ticket booking API that never oversells | FastAPI, PostgreSQL | [Open source](https://github.com/h-shayeg/tickethub-api) |
+| [ChemStock](#chemstock) | Windows app that runs a chemical store, with a 3D warehouse | Python, FastAPI, PostgreSQL, Svelte, Tauri | Private |
+| [24 Daraje](#24-daraje) | Online shop for heating, cooling and plumbing | Next.js, NestJS, PostgreSQL | Private |
 | [MetrionChem](#metrionchem) | Company website, catalog and online shop | Next.js, Django, PostgreSQL | Private |
 | [Shop Accounting](#shop-accounting) | Offline accounting app in daily use at a real store | Python, Django, SQLite | Private |
-| [ChemStock](#chemstock) | Chemical inventory with hazard checks | FastAPI, PostgreSQL | Private |
+| [Cu-VRR](#cu-vrr) | Reproducibility study of copper catalysis data | Python, Streamlit, statistics | Private |
+| [Catalyst data pipeline](#catalyst-data-pipeline) | Data infrastructure for computational catalyst screening | Python, PostgreSQL, Dagster | Private |
 
 ---
 
@@ -92,6 +95,46 @@ A REST API for booking event tickets, built around one hard guarantee: an event 
 
 The code of these projects is private.
 
+### ChemStock
+
+**Python · FastAPI · PostgreSQL · Svelte 5 · three.js · Tauri (Rust) · Windows installer**
+
+A commercial Windows app that runs a chemical store: every bottle and where it stands, what must not stand together, who took what, and what is about to expire. It works without internet.
+
+- **Safety:** every place a container is put is checked for incompatible neighbours, with hazard data from PubChem.
+- **3D warehouse:** draw the shelves, walk through the hall, and be led to each bottle of an order.
+- **Laboratories connected:** labs order from their own computers over an encrypted local connection, and the store picks and hands over.
+- **Operations:** an unchangeable ledger, stocktaking, daily backups and signed updates.
+- Nearly 1,000 automated tests across the server and the interface.
+
+| A hall of the store in 3D | Collecting an order |
+| :---: | :---: |
+| ![A hall in 3D](screenshots/chemstock/walk-hall.jpg) | ![Collecting an order](screenshots/chemstock/walk-order.jpg) |
+
+| Dashboard | Chemicals |
+| :---: | :---: |
+| ![Dashboard](screenshots/chemstock/guide-home.jpg) | ![Chemicals](screenshots/chemstock/guide-chemicals.jpg) |
+
+*Sample data.*
+
+### 24 Daraje
+
+**Next.js 16 · React 19 · NestJS · Prisma · PostgreSQL · Redis · BullMQ · Docker · Caddy**
+
+A complete Persian online shop for air conditioners, boilers, radiators and their parts, with its own admin panel.
+
+- **For customers:** filters, product comparison, sizing calculators that suggest the right capacity, matching installation parts, a cart with discount codes, and price requests for projects.
+- **For staff:** orders, bulk prices by percentage or Excel, staff roles, and card transfers matched with the bank's text messages.
+- **Engineering:** a typed monorepo, more than 550 automated tests, numbered decision records, and one-command server setup, updates and backups.
+
+*State: built and set up on a server, not open to customers yet.*
+
+| Home page | Product page |
+| :---: | :---: |
+| ![Home page](screenshots/24daraje/home.jpg) | ![Product page](screenshots/24daraje/product.jpg) |
+
+*Sample goods and prices.*
+
 ### MetrionChem
 
 **Next.js (App Router, TypeScript) · Django REST Framework · PostgreSQL · Docker Compose · Caddy**
@@ -120,14 +163,31 @@ An offline Persian accounting and inventory app, in daily use at a real heating 
 
 *Sample data.*
 
-### ChemStock
+---
 
-**FastAPI · SQLAlchemy 2 · PostgreSQL · Docker**
+## Research software
 
-Chemical inventory for a laboratory store: what is on the shelf, what must not be stored together, and who may do what.
+These two projects support ongoing research. Their code is private and no results are shown here.
 
-- Hazard-compatibility checks, role-based access, Argon2 password hashes and rate limiting.
-- More than 650 automated tests on a real PostgreSQL database.
+### Cu-VRR
+
+**Python · Pydantic · Streamlit · pdfplumber · pytest**
+
+How much do published results on copper catalysts for CO₂ reduction differ from one laboratory to another? This project gathers the data to answer that.
+
+- A pipeline finds papers through OpenAlex, screens them by PRISMA rules, and drafts data rows from their tables.
+- A review app where a person checks every row against its source before it counts.
+- Hypotheses and inclusion rules were written down before the analysis, which separates the variance between laboratories from the variance within them.
+
+### Catalyst data pipeline
+
+**Python · PostgreSQL · Dagster · LMDB · pytest**
+
+Data infrastructure for the computational screening of alloy catalysts.
+
+- Loads public materials and catalysis datasets into one PostgreSQL schema that records where every value came from.
+- Cleaning with quarantine for bad records, entity resolution, and quality checks.
+- Evaluation rules are written and committed before each run, so a result cannot shape its own test.
 
 ---
 
@@ -135,11 +195,12 @@ Chemical inventory for a laboratory store: what is on the shelf, what must not b
 
 | Area | Tools |
 | :--- | :--- |
-| Backend | Python, FastAPI, Django, SQLAlchemy, Alembic, Redis, aiogram |
-| Frontend | TypeScript, React, Next.js, Tailwind CSS, Vite |
+| Backend | Python, FastAPI, Django, NestJS, SQLAlchemy, Prisma, Redis, aiogram |
+| Frontend | TypeScript, React, Next.js, Svelte, Tailwind CSS, three.js |
+| Desktop | Tauri, Windows installers |
 | Data | PostgreSQL, SQLite, S3-compatible storage |
 | Quality and delivery | pytest, Vitest, Docker, GitHub Actions, Caddy |
-| Scientific software | Peak detection, baseline correction, band fitting, instrument file formats |
+| Scientific software | Peak detection, baseline correction, band fitting, instrument file formats, literature data extraction |
 
 ## Contact
 
