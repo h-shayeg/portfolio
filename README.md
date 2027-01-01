@@ -1,79 +1,146 @@
-# Hadi Shayeg — Project Showcase
+# Hadi Shayeg
 
-**[نسخه فارسی (Persian Version)](README.fa.md)**
+**[نسخهٔ فارسی](README.fa.md)** · [GitHub](https://github.com/h-shayeg) · [hadishayeg7275@gmail.com](mailto:hadishayeg7275@gmail.com)
 
-A visual showcase of my private and commercial software projects (deployed apps, full-stack web platforms, and production tools), alongside links to my open-source repositories.
+I build web platforms, Telegram apps and desktop tools with **Python** and **TypeScript**. Much of my work is for chemistry labs (spectrum analysis, lab notebooks, chemical inventory), and other projects serve shops and companies. Their interfaces are in Persian with full right-to-left support, and several are bilingual.
 
-> **Note:** The source code of the three projects below is private (commercial or client-facing). To review my production code, automated test suites, and CI/CD pipelines, see the [Public Repositories](#public-open-source-repositories) section.
+## Projects at a glance
+
+| Project | What it is | Main stack | Code |
+| :--- | :--- | :--- | :--- |
+| [Animated Chart Studio](#animated-chart-studio) | Animated charts and 12 spectrum and thermal analysis tools | React, TypeScript, FastAPI, PostgreSQL | [Open source](https://github.com/h-shayeg/animated-chart-studio-pro) |
+| [ChemLab ELN](#chemlab-eln) | Electronic lab notebook inside Telegram | React, FastAPI, PostgreSQL, Redis, aiogram | [Open source](https://github.com/h-shayeg/chemlab) |
+| [Bazarche](#bazarche-telegram-shop) | Complete shop inside a Telegram bot | Python, aiogram 3, PostgreSQL | [Open source](https://github.com/h-shayeg/telegram-shop-bot) |
+| [TicketHub API](#tickethub-api) | Ticket booking API that never oversells | FastAPI, PostgreSQL | [Open source](https://github.com/h-shayeg/tickethub-api) |
+| [MetrionChem](#metrionchem) | Company website, catalog and online shop | Next.js, Django, PostgreSQL | Private |
+| [Shop Accounting](#shop-accounting) | Offline accounting app in daily use at a real store | Python, Django, SQLite | Private |
+| [ChemStock](#chemstock) | Chemical inventory with hazard checks | FastAPI, PostgreSQL | Private |
 
 ---
 
-## 1. Animated Chart Studio (v2) — *Commercial SaaS Platform*
+## Open source
 
-**Stack:** `React` · `TypeScript` · `Vite` · `Tailwind CSS` · `FastAPI` · `PostgreSQL` · `Docker` · `Nginx` · `Caddy`
+### Animated Chart Studio
 
-A bilingual (Persian/English, RTL/LTR, light & dark themes) web platform for interactive animated charts and scientific spectroscopy analysis (XRD, Raman, FTIR).
+**React · TypeScript · Vite · Tailwind CSS · FastAPI · PostgreSQL · Docker · Caddy** · [Code](https://github.com/h-shayeg/animated-chart-studio-pro) · [Version 1](https://github.com/h-shayeg/animated-chart-studio)
 
-- **Application features:** Interactive chart export (PNG/JPEG/SVG/WebM), automated peak detection, baseline removal (arPLS/SNIP/rubberband), material & functional-group matching.
-- **Platform & operations:** Secure `HttpOnly` cookie sessions, saved user workspaces, subscription plans, card-transfer billing workflow, admin panel with audit logs, rate limiting, HTTPS with Caddy, automated GitHub Actions deployment, and nightly backups.
+A web studio that turns tables and instrument files into animated charts, and analyses materials-characterization data. English and Persian, light and dark.
 
-![Animated Chart Studio Demo](screenshots/chart-studio/demo.gif)
+- **12 analysis tools:** XRD, Raman, FTIR, UV-Vis, PL, XPS, EDS, XAS, NMR, mass spectrometry, TGA/DSC and TPD/TPR. They go from the raw file to an answer: the material, the band gap, the elements and their atomic percent, the couplings of a multiplet.
+- **A full platform around them:** accounts with secure cookie sessions, saved projects, subscription plans, a card-transfer payment workflow, and an admin panel with an audit log.
+- **Ready to operate:** deployment from GitHub Actions with rollback, nightly backups with restore, HTTPS with Caddy, rate limits and structured logs.
+- **Engineering:** around 1,400 automated tests, and [decision records](https://github.com/h-shayeg/animated-chart-studio-pro/tree/main/docs/adr) that explain the methods and the architecture.
 
-| Charts & Controls | XRD Analysis |
+![Charts drawing themselves in Animated Chart Studio](screenshots/chart-studio/demo.gif)
+
+| XRD: material identified, peaks indexed | UV-Vis: band gap from the Tauc plot |
 | :---: | :---: |
-| ![Charts](screenshots/chart-studio/charts.png) | ![XRD](screenshots/chart-studio/xrd.png) |
+| ![XRD analysis](screenshots/chart-studio/xrd.png) | ![UV-Vis analysis](screenshots/chart-studio/uvvis.png) |
 
-| Raman Spectroscopy | FTIR Functional Groups |
+| Raman: bands fitted, material matched | XPS: components and chemical states |
 | :---: | :---: |
-| ![Raman](screenshots/chart-studio/raman.png) | ![FTIR](screenshots/chart-studio/ftir.png) |
+| ![Raman analysis](screenshots/chart-studio/raman.png) | ![XPS analysis](screenshots/chart-studio/xps.png) |
+
+*The spectra are synthetic samples.*
+
+### ChemLab ELN
+
+**React · TypeScript · FastAPI · PostgreSQL · Redis · aiogram 3 · S3 storage · Docker** · [Code](https://github.com/h-shayeg/chemlab)
+
+An electronic lab notebook that runs inside Telegram, as a Mini App plus a bot. Work is kept as workspace → project → sample → test run, and repeating an experiment creates a linked record, so the history is never overwritten.
+
+- Forms for 21 test types, file upload from the app or by sending a file to the bot, and charts of XRD and FTIR files.
+- QR labels for samples, search, an offline cache, and Word and PDF reports.
+- Team workspaces with roles and single-use invite links, and an admin panel.
+- Nearly 600 automated backend and frontend tests, run on every pull request.
+
+*State: the code is complete and runs locally. It has no public server yet.*
+
+![ChemLab: a project, a sample and the chart of an XRD file](screenshots/chemlab/app.png)
+
+*Sample data; the interface is in Persian.*
+
+### Bazarche, Telegram shop
+
+**Python 3.13 · aiogram 3 · SQLAlchemy 2 (async) · PostgreSQL · Docker** · [Code](https://github.com/h-shayeg/telegram-shop-bot)
+
+A complete shop inside Telegram, in Persian and English. Customers browse, fill a cart and order; the owner manages products, orders and sales from an admin panel in the same bot.
+
+- Product rows are locked during checkout, so two customers can never buy the last item. A test runs exactly this race against PostgreSQL.
+- Jalali dates, order notifications, and sales reports with a daily chart.
+
+<table>
+  <tr>
+    <td width="36%"><img src="screenshots/bazarche/product.png" alt="A product page in the bot"></td>
+    <td width="64%"><img src="screenshots/bazarche/sales-chart.png" alt="Daily sales chart with sample data"></td>
+  </tr>
+</table>
+
+### TicketHub API
+
+**FastAPI · PostgreSQL · SQLAlchemy 2 · Alembic · pytest · Docker** · [Code](https://github.com/h-shayeg/tickethub-api)
+
+A REST API for booking event tickets, built around one hard guarantee: an event is never oversold.
+
+- Checking stock and taking tickets happen in a single conditional `UPDATE`. A test sends 12 simultaneous requests for 5 tickets and expects exactly 5 bookings.
+- Argon2 password hashes, short-lived JWTs, and business rules also enforced by database constraints.
+- 101 automated tests on a real PostgreSQL database, and every design choice [written down](https://github.com/h-shayeg/tickethub-api/blob/main/docs/DECISIONS.md).
 
 ---
 
-## 2. MetrionChem — *Company Website, Catalog & Online Shop*
+## Private and commercial work
 
-**Stack:** `Next.js (App Router, TypeScript)` · `Django` · `Django REST Framework` · `PostgreSQL` · `Docker Compose` · `Caddy`
+The code of these projects is private.
 
-A bilingual (Persian/English) corporate website featuring a product catalog, technical consultation workflow, online shop, blog, and admin-managed site settings.
+### MetrionChem
 
-- **Architecture:** Server-side rendered (SSR) Next.js frontend reading the Django API over the internal Docker network, self-hosted fonts/assets with zero external dependencies.
-- **Security & CI/CD:** Hash-locked dependencies (`pip-compile --generate-hashes` and `package-lock.json` integrity checks), vulnerability audits (`pip-audit`, `npm audit`), secret scanning (`gitleaks`), linting (`ruff`, `Biome`), and automated PostgreSQL test runs on every PR.
+**Next.js (App Router, TypeScript) · Django REST Framework · PostgreSQL · Docker Compose · Caddy**
 
-<p align="center">
-  <img src="screenshots/metrionchem/home.png" alt="MetrionChem Full Homepage" width="720">
-</p>
+A bilingual company website with a product catalog, technical consultation requests, an online shop, a blog and admin-managed settings.
 
----
+- Server-rendered pages that read the Django API over the internal Docker network, with self-hosted fonts and assets.
+- Hash-locked dependencies, vulnerability audits, secret scanning, and tests on PostgreSQL for every pull request.
 
-## 3. Shop Accounting Application — *In-Production Local Web App*
+[![MetrionChem home page](screenshots/metrionchem/hero.png)](screenshots/metrionchem/home.png)
 
-**Stack:** `Python` · `SQLite` · `Offline Persian Web UI` · `Windows Installer`
+*Click the picture for the full page.*
 
-An offline Persian accounting and inventory system currently in active daily use at a real HVAC/plumbing supply store.
+### Shop Accounting
 
-- **Key capabilities:** Purchases, sales, inventory tracking, post-dated check management, receivables/payables tracking, and profit reporting.
-- **Deployment:** Single-file local database (`%LOCALAPPDATA%`) with a standalone Windows installer—requires zero internet connection or external server.
+**Python · Django · SQLite · Windows installer**
 
-*(Screenshots below use sample data.)*
+An offline Persian accounting and inventory app, in daily use at a real heating and plumbing supply store.
 
-| Main Dashboard | Profit & Sales Report |
+- Purchases, sales, stock, post-dated cheques, receivables and payables, and profit reports.
+- Installs like any Windows program and needs no internet connection or server.
+
+| Dashboard | Profit and sales report |
 | :---: | :---: |
-| ![Dashboard](screenshots/shop-accounting/dashboard.png) | ![Profit & Sales Report](screenshots/shop-accounting/report.png) |
+| ![Dashboard](screenshots/shop-accounting/dashboard.png) | ![Profit and sales report](screenshots/shop-accounting/report.png) |
+
+*Sample data.*
+
+### ChemStock
+
+**FastAPI · SQLAlchemy 2 · PostgreSQL · Docker**
+
+Chemical inventory for a laboratory store: what is on the shelf, what must not be stored together, and who may do what.
+
+- Hazard-compatibility checks, role-based access, Argon2 password hashes and rate limiting.
+- More than 650 automated tests on a real PostgreSQL database.
 
 ---
 
-## Public Open-Source Repositories
+## What I work with
 
-Full source code, automated test suites, Docker setups, and CI pipelines are publicly available here:
-
-| Repository | Stack | Highlights |
-| :--- | :--- | :--- |
-| **[ChemStock](https://github.com/h-shayeg/chemstock)** | FastAPI, SQLAlchemy 2, PostgreSQL, Docker | Lab inventory & hazard-compatibility API, Persian web UI, RBAC, Argon2, rate limiting, **650+ automated tests** on real PostgreSQL |
-| **[TicketHub API](https://github.com/h-shayeg/tickethub-api)** | FastAPI, PostgreSQL, Alembic, pytest | Concurrency-safe ticket booking preventing overselling via atomic SQL row locks, **100+ tests** including race-condition tests |
-| **[Bazarche Shop Bot](https://github.com/h-shayeg/telegram-shop-bot)** | Python 3.13, aiogram 3, Async SQLAlchemy, PostgreSQL | Bilingual (FA/EN) Telegram storefront with stock-locked checkout, admin panel, and Pillow daily sales charts |
-
----
+| Area | Tools |
+| :--- | :--- |
+| Backend | Python, FastAPI, Django, SQLAlchemy, Alembic, Redis, aiogram |
+| Frontend | TypeScript, React, Next.js, Tailwind CSS, Vite |
+| Data | PostgreSQL, SQLite, S3-compatible storage |
+| Quality and delivery | pytest, Vitest, Docker, GitHub Actions, Caddy |
+| Scientific software | Peak detection, baseline correction, band fitting, instrument file formats |
 
 ## Contact
 
-- **Email:** hadishayeg7275@gmail.com
-- **GitHub:** [github.com/h-shayeg](https://github.com/h-shayeg)
+[hadishayeg7275@gmail.com](mailto:hadishayeg7275@gmail.com) · [github.com/h-shayeg](https://github.com/h-shayeg)
