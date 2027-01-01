@@ -16,7 +16,7 @@
 | [سامانهٔ بلیت TicketHub](#tickethub) | رزرو بلیت بدون فروش بیش از ظرفیت | FastAPI، PostgreSQL | [متن‌باز](https://github.com/h-shayeg/tickethub-api) |
 | [انبار مواد ChemStock](#chemstock) | برنامهٔ ویندوزی انبار مواد شیمیایی با نقشهٔ سه‌بعدی | Python، FastAPI، PostgreSQL، Svelte، Tauri | خصوصی |
 | [فروشگاه ۲۴ درجه](#daraje) | فروشگاه آنلاین گرمایش، سرمایش و تأسیسات | Next.js، NestJS، PostgreSQL | خصوصی |
-| [وب‌سایت MetrionChem](#metrionchem) | سایت شرکتی، کاتالوگ و فروشگاه آنلاین | Next.js، Django، PostgreSQL | خصوصی |
+| [وب‌سایت MetrionChem](#metrionchem) | وب‌سایت یک شرکت حسگرسازی با صحنه‌های سه‌بعدی | Next.js، three.js، Django، PostgreSQL | خصوصی |
 | [حسابداری مغازه](#accounting) | حسابداری آفلاین، در استفادهٔ روزانهٔ یک مغازهٔ واقعی | Python، Django، SQLite | خصوصی |
 | [پژوهش مس (Cu-VRR)](#cu-vrr) | تکرارپذیری داده‌های کاتالیست مس | Python، Streamlit، آمار | خصوصی |
 | [خط دادهٔ کاتالیست](#catalyst) | زیرساخت داده برای غربال محاسباتی کاتالیست | Python، PostgreSQL، Dagster | خصوصی |
@@ -161,16 +161,22 @@
 
 ### وب‌سایت MetrionChem
 
-**فناوری‌ها:** Next.js (TypeScript) · Django REST Framework · PostgreSQL · Docker Compose · Caddy
+**فناوری‌ها:** Next.js (TypeScript) · three.js · Django REST Framework · PostgreSQL · Docker Compose · Caddy
 
-وب‌سایت شرکتی دوزبانه با کاتالوگ محصولات، درخواست مشاورهٔ فنی، فروشگاه آنلاین، بلاگ و تنظیمات قابل مدیریت.
+وب‌سایت فارسی شرکتی که حسگرهای الکتروشیمیایی گاز و pH توسعه می‌دهد.
 
-- صفحه‌ها سمت سرور رندر می‌شوند و داده را از شبکهٔ داخلی Docker می‌گیرند؛ فونت‌ها و فایل‌ها روی خود سایت‌اند.
-- قفل هش وابستگی‌ها، بررسی آسیب‌پذیری، اسکن اسرار، و تست روی PostgreSQL برای هر پول‌ریکوئست.
+- **صفحهٔ اصلی که علم را توضیح می‌دهد:** صحنهٔ سه‌بعدی یک مولکول اکسیژن را روی الکترود پلاتین دنبال می‌کند و با اسکرول از اتم‌ها تا خود حسگر دور می‌شود.
+- **صفحهٔ محصول زنده:** گاز یا دما را عوض کنید و ببینید مدل حسگر چطور دنبالش می‌رود.
+- **پشت صحنه:** حساب مشتری، پیش‌سفارش، درخواست همکاری و آزمایش نمونه، بلاگ فنی، و پنل مدیریت برای متن‌ها و محصولات.
+- **دقت در کیفیت:** رندر سمت سرور بدون درخواست به سرورهای دیگر، قفل هش وابستگی‌ها، و اسکن آسیب‌پذیری و اسرار همراه تست‌ها در هر پول‌ریکوئست.
 
-[![صفحهٔ اصلی وب‌سایت متریون](screenshots/metrionchem/hero.png)](screenshots/metrionchem/home.png)
+| صفحهٔ اصلی | اکسیژن روی الکترود |
+| :---: | :---: |
+| ![صفحهٔ اصلی متریون](screenshots/metrionchem/home.jpg) | ![واکنش اکسیژن روی اتم‌های پلاتین](screenshots/metrionchem/electrode.jpg) |
 
-*برای دیدن کل صفحه روی تصویر بزنید.*
+| صفحهٔ محصول | پاسخ زنده (مدل نظری) |
+| :---: | :---: |
+| ![صفحهٔ حسگر اکسیژن](screenshots/metrionchem/sensor.jpg) | ![پاسخ حسگر به تغییر گاز](screenshots/metrionchem/live-response.jpg) |
 
 <a id="accounting"></a>
 

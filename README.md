@@ -14,7 +14,7 @@ I build web platforms, Telegram apps and desktop software with **Python** and **
 | [TicketHub API](#tickethub-api) | Ticket booking API that never oversells | FastAPI, PostgreSQL | [Open source](https://github.com/h-shayeg/tickethub-api) |
 | [ChemStock](#chemstock) | Windows app that runs a chemical store, with a 3D warehouse | Python, FastAPI, PostgreSQL, Svelte, Tauri | Private |
 | [24 Daraje](#24-daraje) | Online shop for heating, cooling and plumbing | Next.js, NestJS, PostgreSQL | Private |
-| [MetrionChem](#metrionchem) | Company website, catalog and online shop | Next.js, Django, PostgreSQL | Private |
+| [MetrionChem](#metrionchem) | Website of a sensor company, with 3D scenes | Next.js, three.js, Django, PostgreSQL | Private |
 | [Shop Accounting](#shop-accounting) | Offline accounting app in daily use at a real store | Python, Django, SQLite | Private |
 | [Cu-VRR](#cu-vrr) | Reproducibility study of copper catalysis data | Python, Streamlit, statistics | Private |
 | [Catalyst data pipeline](#catalyst-data-pipeline) | Data infrastructure for computational catalyst screening | Python, PostgreSQL, Dagster | Private |
@@ -137,16 +137,22 @@ A complete Persian online shop for air conditioners, boilers, radiators and thei
 
 ### MetrionChem
 
-**Next.js (App Router, TypeScript) · Django REST Framework · PostgreSQL · Docker Compose · Caddy**
+**Next.js (TypeScript) · three.js · Django REST Framework · PostgreSQL · Docker Compose · Caddy**
 
-A bilingual company website with a product catalog, technical consultation requests, an online shop, a blog and admin-managed settings.
+The website of a company that develops electrochemical gas and pH sensors, in Persian.
 
-- Server-rendered pages that read the Django API over the internal Docker network, with self-hosted fonts and assets.
-- Hash-locked dependencies, vulnerability audits, secret scanning, and tests on PostgreSQL for every pull request.
+- **A home page that explains the science:** a 3D scene follows an oxygen molecule on a platinum electrode, and scrolling zooms out from single atoms to the finished sensor.
+- **Product pages that respond:** change the gas or the temperature and watch a model of the sensor follow.
+- **Behind it:** customer accounts, pre-orders, collaboration and sample-test requests, a technical blog, and an admin panel for the texts and products.
+- **Care for quality:** server-rendered pages with no third-party requests, dependencies locked by hash, and vulnerability and secret scans with the tests on every pull request.
 
-[![MetrionChem home page](screenshots/metrionchem/hero.png)](screenshots/metrionchem/home.png)
+| Home page | Oxygen on the electrode |
+| :---: | :---: |
+| ![MetrionChem home page](screenshots/metrionchem/home.jpg) | ![Oxygen molecules reacting on platinum atoms](screenshots/metrionchem/electrode.jpg) |
 
-*Click the picture for the full page.*
+| Product page | Live response (theoretical model) |
+| :---: | :---: |
+| ![Oxygen sensor page](screenshots/metrionchem/sensor.jpg) | ![Response of the sensor to a change of gas](screenshots/metrionchem/live-response.jpg) |
 
 ### Shop Accounting
 
